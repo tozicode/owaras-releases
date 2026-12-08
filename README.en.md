@@ -17,6 +17,16 @@ To keep projects from staying half-made forever, it brings three things into one
    - This appears because Owaras is distributed for free by an individual and has no paid code-signing certificate
 4. Follow the installer
 
+## Install (Mac, macOS 11 or later)
+
+The same file runs on both Apple silicon and Intel Macs.
+
+1. Open the [latest release page](https://github.com/tozicode/owaras-releases/releases/latest) and download `Owaras_x.x.x_universal.dmg`
+2. Open the downloaded file and drag Owaras into the Applications folder
+3. Open Owaras from the Applications folder. The first time, it won't open and you'll see "**“Owaras” Not Opened**" (on macOS 14 and earlier, "cannot be opened because the developer cannot be verified"). Click "**Done**" (or "Cancel") to close it
+4. Open **System Settings** › **Privacy & Security**, scroll down to "“Owaras” was blocked to protect your Mac", and click "**Open Anyway**". Enter your password if asked
+   - This appears because Owaras is distributed for free by an individual and has no paid Apple developer signature. It opens normally from then on
+
 When a new version is released, a notice appears at the top of the window at startup. Click "Update" to switch to it.
 
 ### Nice to have (not required)
@@ -65,7 +75,7 @@ To begin, this order works well:
 | When | What you do | Screen |
 |---|---|---|
 | Morning | Confirm yesterday's results, choose what to do today, and decide when to do each task | Morning review |
-| When something comes to mind | Type it in the box at the bottom and press Ctrl+Enter. Sort it later | Any screen |
+| When something comes to mind | Type it in the box at the bottom and press Ctrl+Enter (⌘+Enter on Mac). Sort it later | Any screen |
 | When you start working | Press ▶ on a row in today's list to time it | Today |
 | When you finish | Change the row's marker (done, in progress, waiting) | Today |
 | When things pile up | Sort what you captured: make it a task, keep it for someday, or delete it | Inbox |
@@ -97,9 +107,9 @@ The full explanation is in `GUIDE.md`, created inside your Vault. When you ask a
 ## Where your data lives
 
 - **Tasks and records**: the Vault folder you chose. They are markdown, so other editors can read them
-- **Settings and the like**: on this computer (`%APPDATA%\app.owaras` and `%LOCALAPPDATA%\app.owaras`)
+- **Settings and the like**: on this computer (`%APPDATA%\app.owaras` and `%LOCALAPPDATA%\app.owaras` on Windows, `~/Library/Application Support/app.owaras` on Mac)
 - **Deleted files**: files you delete in the inbox, and tasks an AI deletes through the CLI (`owaras task delete`), are kept in `.owaras/trash` inside the Vault for 30 days before being removed
-- **The work-logging skill**: only if you turn it on in Settings, it is placed in your home folder at `~/.claude/skills/log-work/` and `~/.agents/skills/log-work/`. When it is placed for Codex, Owaras grants "Users" read and execute permission on its install folder (`%LOCALAPPDATA%\Owaras`) so that Codex can run the CLI
+- **The work-logging skill**: only if you turn it on in Settings, it is placed in your home folder at `~/.claude/skills/log-work/` and `~/.agents/skills/log-work/`. When it is placed for Codex on Windows, Owaras grants "Users" read and execute permission on its install folder (`%LOCALAPPDATA%\Owaras`) so that Codex can run the CLI
 
 Owaras does not send your data anywhere and collects no usage statistics. Data leaves your computer only when you use one of these features:
 
@@ -110,10 +120,10 @@ Owaras does not send your data anywhere and collects no usage statistics. Data l
 | Use from a phone | Phones inside your own Tailscale network (if you use AI chat from the phone, what you type goes to the same place as the AI chat) |
 | Update check | Only asks GitHub whether a new version exists (can be turned off in Settings) |
 
-The "activity log", which records the frontmost window, does nothing unless you turn it on in Settings.
+The "activity log", which records the frontmost window, does nothing unless you turn it on in Settings. On a Mac, recording window titles needs the "Accessibility" permission (you can grant it from the prompt in Settings; without it, only app names are recorded).
 
 ## If something goes wrong
 
 - **You found a bug**: write it up in this repository's [Issues](https://github.com/tozicode/owaras-releases/issues). Attaching the file shown by "Show the error log" in the "About" tab of Settings (`owaras.log`) makes the cause easier to find. It may contain file paths, so look inside before sending
 - **An update fails**: antivirus software sometimes blocks the installer. Download the latest version and install it over the current one. Your Vault and settings are kept
-- **Uninstalling**: remove it from "Apps" in Windows. The Vault folder is not deleted, so your files stay
+- **Uninstalling**: on Windows, remove it from "Apps". On a Mac, move Owaras from the Applications folder to the Trash. The Vault folder is not deleted, so your files stay
